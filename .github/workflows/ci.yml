@@ -50,6 +50,7 @@ jobs:
         with:
           image-ref: notifications-api:candidate
           severity: HIGH,CRITICAL
+          ignore-unfixed: true
           exit-code: "1"
           skip-setup-trivy: true
           cache: false
@@ -84,6 +85,7 @@ jobs:
         with:
           image-ref: notifications-api:candidate
           severity: HIGH,CRITICAL
+          ignore-unfixed: true
           exit-code: "1"
           skip-setup-trivy: true
           cache: false

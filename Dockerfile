@@ -1,11 +1,11 @@
 # python:3.13-slim-trixie
-FROM python@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f AS build
+FROM python@sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c1c3 AS build
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir --require-hashes --no-deps --prefix=/opt/deps -r requirements.txt
 
 # python:3.13-slim-trixie
-FROM python@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+FROM python@sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c1c3
 ARG RELEASE=dev
 WORKDIR /app
 # The running image installs nothing, so it carries no installer.

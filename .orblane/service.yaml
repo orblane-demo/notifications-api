@@ -1,0 +1,23 @@
+apiVersion: orblane.dev/v1
+kind: service
+id: service:notifications-api
+name: notifications-api
+owner: group:notifications
+attributes:
+  lifecycle: production
+  tier: "1"
+  language: python
+  runtime: python-3.13
+  namespace: shop-live
+  exposure: private
+  heartbeat_interval_s: 86400
+relations:
+  - type: PART_OF
+    to: system:brightwave-shop
+---
+apiVersion: orblane.dev/v1
+kind: repository
+attributes:
+  environments:
+    production:
+      repository: orblane-demo/shop-deploy
